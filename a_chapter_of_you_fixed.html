@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0a0e">
+<title>A Chapter of You — Birthday Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0e;--panel:rgba(20,18,25,.86);--text:#f3e5d8;--accent:#d8a7b1;--accent2:#d4af37;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+body[data-theme="midnight"]{--bg:#070b14;--panel:rgba(13,20,36,.88);--text:#e6edf7;--accent:#7aa2f7;--accent2:#bb9af7}
+body[data-theme="matcha"]{--bg:#0a0f0d;--panel:rgba(17,25,21,.88);--text:#eaefe9;--accent:#a3c9a8;--accent2:#ddd0b8}
+body[data-theme="sunset"]{--bg:#110a09;--panel:rgba(28,17,15,.88);--text:#f7eae3;--accent:#e29578;--accent2:#f4a261}
+body[data-theme="noir"]{--bg:#09090b;--panel:rgba(20,20,23,.9);--text:#fafafa;--accent:#d4d4d8;--accent2:#a1a1aa}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.7}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px clamp(18px,5vw,60px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand,.actions{display:flex;align-items:center;gap:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.mono{font:11px "Space Mono",monospace;letter-spacing:.13em;text-transform:uppercase;opacity:.7}
+.btn{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.06);color:var(--text);transition:.2s}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.btn.primary{background:var(--accent);color:#111;border-color:transparent;font-weight:600}.btn.light{background:var(--text);color:var(--bg);border:0}
+main,.gate{position:relative;z-index:1}.gate{min-height:100vh;display:grid;place-items:center;padding:100px 20px 40px;text-align:center}
+.panel{width:min(680px,100%);padding:clamp(28px,6vw,64px);background:var(--panel);border:1px solid var(--line);border-radius:32px;backdrop-filter:blur(22px);box-shadow:0 24px 80px #0008}
+.eyebrow{font:11px "Space Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1,h2,.quote,.signature{font-family:"Cormorant Garamond",serif;font-weight:400}h1{font-size:clamp(42px,8vw,72px);line-height:1.04;margin:14px 0 20px}h2{font-size:clamp(38px,7vw,72px);line-height:1.08;margin:12px 0 26px}
+.muted{opacity:.68;line-height:1.9;font-weight:300}.hidden{display:none!important}
+main{min-height:100vh;padding:110px 18px 60px;display:flex;align-items:center;justify-content:center}
+.letter{width:min(920px,100%);padding:clamp(25px,6vw,76px);background:var(--panel);border:1px solid var(--line);border-radius:34px;backdrop-filter:blur(24px);box-shadow:0 24px 80px #0009}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.tag{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);padding:6px 12px;border-radius:99px;font:10px "Space Mono",monospace;letter-spacing:.12em}
+.message{font-size:clamp(15px,2vw,19px);line-height:2;white-space:pre-line;max-width:760px;opacity:.88;font-weight:300}
+.quote{margin:36px 0;padding:22px 26px;border-left:2px solid var(--accent);background:#ffffff08;border-radius:0 18px 18px 0;font-size:clamp(22px,3vw,30px);font-style:italic;line-height:1.5}
+.footer{border-top:1px solid var(--line);padding-top:24px;margin-top:28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.signature{font-size:30px;font-style:italic}
+#studio{position:fixed;inset:0;z-index:10;background:#000c;backdrop-filter:blur(12px);display:grid;place-items:center;padding:16px;overflow:auto}
+.studio-box{width:min(900px,100%);max-height:94vh;overflow:auto;background:#141219;border:1px solid var(--line);border-radius:24px;padding:24px;color:#f3e5d8}
+.studio-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-24px;background:#141219;padding:4px 0 16px;z-index:2;border-bottom:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;opacity:.75}
+input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ffffff20;border-radius:12px;background:#0b0a0e;color:#f3e5d8;font-size:13px}textarea{min-height:130px;resize:vertical;line-height:1.7}
+.section{padding:22px 0;border-bottom:1px solid #ffffff16}.section h3{font:11px "Space Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#d8a7b1;margin:0 0 14px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid #ffffff22;background:#0b0a0e;color:#f3e5d8;border-radius:12px;padding:10px 12px;font-size:12px}.choice.active{border-color:#d8a7b1;background:#d8a7b122}
+.preset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.preset{padding:13px;border:1px solid #ffffff20;border-radius:14px;background:#0b0a0e;color:#f3e5d8;text-align:left}.preset strong{display:block;margin-bottom:6px}.preset small{opacity:.65;line-height:1.5}
+.share-row{display:flex;gap:8px}.share-row input{min-width:0}.studio-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:20px}
+#toast{position:fixed;z-index:20;top:78px;left:50%;transform:translateX(-50%);background:#211d26;border:1px solid var(--line);padding:12px 18px;border-radius:14px;box-shadow:0 10px 40px #0008;font-size:12px;max-width:90vw}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.letter{border-radius:24px}.meta{align-items:flex-start}.footer{align-items:flex-start}.share-row{flex-wrap:wrap}.share-row input{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-theme="velvet">
+<canvas id="particles" aria-hidden="true"></canvas>
+<header>
+  <div class="brand"><span class="dot"></span><span class="mono" id="edition">EDITION // 01</span></div>
+  <div class="actions"><button class="btn" id="audioBtn" type="button">♫ Sound Off</button><button class="btn primary hidden" id="studioBtn" type="button">Creator Studio</button></div>
+</header>
+
+<section class="gate" id="gate">
+  <div class="panel">
+    <p class="eyebrow">Private Invitation</p>
+    <h1>A quiet note for <em id="gateName" style="color:var(--accent)">You</em>.</h1>
+    <p class="muted">Seseorang menyiapkan halaman kecil ini khusus untuk merayakan hari kelahiranmu. Pasang earphone jika berkenan.</p>
+    <button class="btn light" id="openBtn" type="button">Buka Ucapan →</button>
+  </div>
+</section>
+
+<main id="experience" class="hidden">
+  <article class="letter">
+    <div class="meta"><span class="mono" id="dateText">SPECIAL DAY</span><span class="tag" id="tagText">FOR YOU</span></div>
+    <p class="eyebrow" style="margin-top:34px">HAPPY BIRTHDAY</p>
+    <h2 id="headline">Selamat Ulang Tahun.</h2>
+    <div class="message" id="message"></div>
+    <blockquote class="quote" id="quote"></blockquote>
+    <div id="songBox" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;margin:24px 0">
+      <div><div class="mono">DEDICATED SONG</div><strong id="songTitle"></strong></div>
+      <a class="btn primary" id="songLink" target="_blank" rel="noopener noreferrer">Dengarkan ↗</a>
+    </div>
+    <div class="footer">
+      <div><div class="mono">WARMLY,</div><div class="signature" id="sender">Seseorang</div></div>
+      <button class="btn" id="wishBtn" type="button">✦ Make a Wish</button>
+    </div>
+  </article>
+</main>
+
+<div id="studio" class="hidden" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+ <div class="studio-box">
+  <div class="studio-head"><div><div class="eyebrow">PRIVATE CREATOR STUDIO</div><h2 id="studioTitle" style="font-size:32px;margin:5px 0">Atur halaman ucapan</h2></div><button class="btn" id="closeStudio" type="button">Tutup ✕</button></div>
+  <section class="section"><h3>1. Tema visual</h3><div class="choices" id="themes">
+   <button class="choice active" data-theme="velvet">Velvet Rose</button><button class="choice" data-theme="midnight">Midnight Aura</button><button class="choice" data-theme="matcha">Soft Matcha</button><button class="choice" data-theme="sunset">Golden Hour</button><button class="choice" data-theme="noir">Minimal Noir</button>
+  </div></section>
+  <section class="section"><h3>2. Template pesan</h3><div class="choices" id="categories">
+   <button class="choice active" data-cat="partner">Pasangan</button><button class="choice" data-cat="friend">Teman</button><button class="choice" data-cat="family">Keluarga</button><button class="choice" data-cat="neutral">Netral</button>
+  </div><div class="preset-list" id="presets" style="margin-top:12px"></div></section>
+  <section class="section"><h3>3. Personalisasi</h3><div class="fields">
+   <div class="field"><label for="recipient">Nama penerima</label><input id="recipient" maxlength="60" placeholder="Nama panggilan"></div>
+   <div class="field"><label for="senderInput">Nama pengirim</label><input id="senderInput" maxlength="60" placeholder="Nama Anda"></div>
+   <div class="field"><label for="tagInput">Label kecil</label><input id="tagInput" maxlength="60"></div>
+   <div class="field"><label for="headlineInput">Judul utama</label><input id="headlineInput" maxlength="140"></div>
+   <div class="field full"><label for="messageInput">Isi pesan</label><textarea id="messageInput" maxlength="5000"></textarea></div>
+   <div class="field full"><label for="quoteInput">Kutipan penutup</label><input id="quoteInput" maxlength="300"></div>
+  </div></section>
+  <section class="section"><h3>4. Musik pilihan (opsional)</h3><div class="fields">
+   <div class="field"><label for="songTitleInput">Judul lagu</label><input id="songTitleInput" maxlength="100" placeholder="Nama lagu / artis"></div>
+   <div class="field"><label for="songUrlInput">URL lagu</label><input id="songUrlInput" type="url" placeholder="https://..."></div>
+  </div><p class="muted" style="font-size:11px">Musik latar sintetis tidak diputar otomatis. Browser memerlukan tindakan pengguna untuk memulai audio.</p></section>
+  <section class="section"><h3>5. Link penerima</h3><p class="muted" style="font-size:12px">Link membawa isi ucapan di dalam URL. Siapa pun yang memiliki link dapat membacanya; ini bukan enkripsi atau sistem keamanan.</p>
+   <div class="share-row"><input id="shareUrl" readonly aria-label="Link penerima"><button class="btn primary" id="copyBtn" type="button">Salin link</button></div>
+   <p class="muted" id="hostingNote" style="font-size:11px"></p>
+  </section>
+  <div class="studio-actions"><button class="btn" id="resetBtn" type="button">Reset contoh</button><div class="actions"><button class="btn" id="previewBtn" type="button">Terapkan</button><button class="btn primary" id="saveBtn" type="button">Simpan & buat link</button></div></div>
+ </div>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const KEY='chapter_you_birthday_v3';
+const DEFAULTS={
+ recipient:'Alya',sender:'Raka',tag:'MY FAVORITE PERSON',
+ headline:'Happy birthday, Alya.',
+ message:'Selamat ulang tahun ya. Semoga kamu selalu sehat, makin gampang ketawa, dan semua hal yang sedang kamu usahakan pelan-pelan tercapai. Tidak perlu buru-buru; nikmati setiap proses dan jangan lupa memberi ruang untuk diri sendiri.',
+ quote:'“Semoga hal-hal baik selalu menemukan jalan ke kamu tahun ini.”',
+ theme:'velvet',songTitle:'',songUrl:''
+};
+const TEMPLATES={
+ partner:[
+  ['Santai & hangat','Selamat ulang tahun, {name}. Terima kasih sudah menjadi bagian menyenangkan dari hari-hariku. Semoga tahun ini membawa kesehatan, ketenangan, dan banyak hal baik yang sedang kamu usahakan. Tetap jadi dirimu sendiri, ya.','“Semoga dunia memperlakukanmu selembut caramu membuat hari orang lain terasa lebih baik.”'],
+  ['Tulus & sederhana','Happy birthday, {name}. Semoga umur baru ini dipenuhi kesempatan baik, orang-orang tulus, dan alasan sederhana untuk tersenyum. Aku harap kamu selalu punya waktu untuk hal-hal yang kamu sukai.','“Satu bab baru, banyak kemungkinan baik.”']
+ ],
+ friend:[
+  ['Best friend energy','HBD, {name}! Terima kasih sudah jadi teman cerita, teman tertawa, dan teman melewati hari-hari yang kadang tidak mudah. Semoga semua rencana baikmu berjalan lancar dan kita punya lebih banyak cerita seru ke depannya.','“Panjang umur untuk hal-hal baik dan pertemanan yang tulus.”'],
+  ['Santai tapi dalam','Selamat ulang tahun, {name}. Semoga kamu makin percaya diri dengan langkahmu sendiri, dikelilingi orang baik, dan selalu punya alasan untuk bangga pada dirimu. Jangan lupa istirahat di tengah sibuknya mengejar mimpi.','“Semoga langkahmu ringan dan hatimu tetap tenang.”']
+ ],
+ family:[
+  ['Penuh doa','Selamat ulang tahun, {name}. Semoga selalu diberi kesehatan, ketenangan, dan kelancaran dalam setiap urusan. Terima kasih untuk semua kebaikan dan perhatian yang sudah diberikan. Semoga hari-hari ke depan membawa banyak kebahagiaan.','“Semoga sehat dan bahagia selalu menyertai setiap langkahmu.”']
+ ],
+ neutral:[
+  ['Elegan & netral','Selamat ulang tahun, {name}. Semoga tahun yang baru membawa pengalaman berharga, kesempatan yang baik, kesehatan, serta ketenangan dalam menjalani setiap proses. Nikmati hari istimewamu.','“Wishing you a year filled with peace, growth, and good things.”'],
+  ['Singkat & hangat','Happy birthday, {name}! Semoga semua hal baik yang sedang kamu usahakan menemukan jalannya. Have a wonderful day and an even better year ahead.','“May the year ahead be kind to you.”']
+ ]
+};
+let state={...DEFAULTS};
+const $=id=>document.getElementById(id);
+const viewer=new URLSearchParams(location.search).has('v')||new URLSearchParams(location.hash.slice(1)).has('v');
+function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function safeUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function applyTheme(theme){const allowed=['velvet','midnight','matcha','sunset','noir'];state.theme=allowed.includes(theme)?theme:'velvet';document.body.dataset.theme=state.theme;document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===state.theme))}
+function render(){
+ $('gateName').textContent=state.recipient||'You';$('tagText').textContent=state.tag||'FOR YOU';
+ $('headline').textContent=state.headline||`Selamat ulang tahun, ${state.recipient}.`;
+ $('message').textContent=state.message||'';$('quote').textContent=state.quote||'';
+ $('sender').textContent=state.sender||'Seseorang';
+ $('dateText').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date()).toUpperCase();
+ const url=safeUrl(state.songUrl);$('songBox').classList.toggle('hidden',!url);
+ if(url){$('songTitle').textContent=state.songTitle||'Lagu spesial';$('songLink').href=url}
+}
+function encodePayload(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodePayload(value){try{let s=value.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));const obj=JSON.parse(new TextDecoder().decode(bytes));return {...DEFAULTS,...obj}}catch{return null}}
+function shareUrl(){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('v',encodePayload(state));return url.href}
+function syncInputs(){ $('recipient').value=state.recipient;$('senderInput').value=state.sender;$('tagInput').value=state.tag;$('headlineInput').value=state.headline;$('messageInput').value=state.message;$('quoteInput').value=state.quote;$('songTitleInput').value=state.songTitle;$('songUrlInput').value=state.songUrl;applyTheme(state.theme);$('shareUrl').value=shareUrl()}
+function readInputs(){state={...state,recipient:$('recipient').value.trim()||'Kamu',sender:$('senderInput').value.trim()||'Seseorang',tag:$('tagInput').value.trim()||'FOR YOU',headline:$('headlineInput').value.trim(),message:$('messageInput').value,quote:$('quoteInput').value,songTitle:$('songTitleInput').value.trim(),songUrl:$('songUrlInput').value.trim()};if(state.songUrl&&!safeUrl(state.songUrl)){toast('URL lagu harus menggunakan http:// atau https://');return false}return true}
+function openStudio(){syncInputs();$('studio').classList.remove('hidden');$('closeStudio').focus()}
+function closeStudio(){$('studio').classList.add('hidden');$('studioBtn').focus()}
+function showCategory(cat){document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));const list=TEMPLATES[cat]||[];$('presets').replaceChildren();list.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='preset';const strong=document.createElement('strong');strong.textContent=item[0];const small=document.createElement('small');small.textContent=item[1];b.append(strong,small);b.addEventListener('click',()=>{const name=$('recipient').value.trim()||'Kamu';$('tagInput').value='A SPECIAL WISH';$('headlineInput').value=`Happy birthday, ${name}.`;$('messageInput').value=item[1];$('quoteInput').value=item[2];toast('Template diterapkan')});$('presets').append(b)})}
+function bootstrap(){
+ if(viewer){const params=new URLSearchParams(location.search);const hash=new URLSearchParams(location.hash.slice(1));const payload=decodePayload(params.get('v')||hash.get('v')||'');if(payload)state=payload;else toast('Link ucapan tidak valid atau rusak');$('edition').textContent=`FOR ${(state.recipient||'YOU').toUpperCase()}`;$('studioBtn').remove()}
+ else{try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...DEFAULTS,...saved}}catch{}$('edition').textContent='CREATOR MODE';$('studioBtn').classList.remove('hidden')}
+ applyTheme(state.theme);render();
+ $('hostingNote').textContent=location.protocol==='file:'?'File sedang dibuka secara lokal. Upload ke hosting statis (misalnya GitHub Pages atau Netlify) agar link dapat dibuka orang lain.':'Pastikan halaman sudah dipublikasikan sebelum membagikan link.';
+}
+$('openBtn').addEventListener('click',()=>{$('gate').classList.add('hidden');$('experience').classList.remove('hidden')});
+$('studioBtn').addEventListener('click',openStudio);$('closeStudio').addEventListener('click',closeStudio);
+$('studio').addEventListener('click',e=>{if(e.target===$('studio'))closeStudio()});
+$('themes').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(b)applyTheme(b.dataset.theme)});
+$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)showCategory(b.dataset.cat)});
+$('previewBtn').addEventListener('click',()=>{if(!readInputs())return;render();toast('Perubahan diterapkan ke pratinjau')});
+$('saveBtn').addEventListener('click',()=>{if(!readInputs())return;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('Penyimpanan browser tidak tersedia')}render();$('shareUrl').value=shareUrl();toast('Tersimpan. Link penerima siap disalin.')});
+$('copyBtn').addEventListener('click',async()=>{if(!readInputs())return;$('shareUrl').value=shareUrl();try{await navigator.clipboard.writeText($('shareUrl').value);toast('Link berhasil disalin')}catch{$('shareUrl').select();toast('Salin link dari kolom secara manual')}});
+$('resetBtn').addEventListener('click',()=>{state={...DEFAULTS};syncInputs();showCategory('partner');render();toast('Contoh awal dipulihkan')});
+$('wishBtn').addEventListener('click',()=>{toast('Semoga harapan baikmu menemukan jalannya.')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('studio').classList.contains('hidden'))closeStudio()});
+$('recipient').addEventListener('input',()=>{const v=$('headlineInput').value;if(!v||/^Happy birthday,/i.test(v))$('headlineInput').value=`Happy birthday, ${$('recipient').value.trim()||'Kamu'}.`});
+showCategory('partner');bootstrap();
+
+// Ambient particles: capped count, device-pixel-ratio aware, and paused for reduced motion/background tabs.
+(()=>{const canvas=$('particles'),ctx=canvas.getContext('2d');if(!ctx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let w=0,h=0,raf=0;const count=Math.min(55,Math.floor(innerWidth/18));const dots=Array.from({length:count},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.00022+.00008,a:Math.random()*.4+.12}));function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*60;if(p.y<0)p.y=1;ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fillStyle=`color-mix(in srgb,var(--accent) ${Math.round(p.a*100)}%,transparent)`;ctx.fill()}raf=requestAnimationFrame(draw)}function start(){if(!raf)draw()}function stop(){cancelAnimationFrame(raf);raf=0}addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());resize();start()})();
+</script>
+</body>
+</html>
